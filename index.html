@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>Membership ID Demo</title>
+ <style>
+  body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #f0f2f5;
+    }
+
+    /* Header */
+    .navbar {
+      background: #1877f2;
+      color: #fff;
+      padding: 12px 20px;
+      font-size: 18px;
+      font-weight: bold;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 30px auto;
+      padding: 20px;
+    }
+
+    .card {
+      width: 360px;
+      margin: auto;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(1,2,0,0.2);
+      overflow: hidden;
+    }
+
+    .header {
+      background: #1877f2;
+      color: #fff;
+      padding: 6px;
+      text-align: center;
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    .sub-header {
+      background: #000;
+      color: #fff;
+      padding: 8px;
+      font-size: 13px;
+      text-align: center;
+    }
+
+    .content {
+      display: flex;
+      padding: 12px;
+    }
+
+    .photo-area {
+      flex: 1;
+      text-align: center;
+    }
+
+    .photo-area img {
+      width: 100px;
+      height: 120px;
+      object-fit: cover;
+      border: 2px solid #ccc;
+    }
+
+    .signature {
+      margin-top: 8px;
+      font-size: 12px;
+      color: #333;
+    }
+
+    .details {
+      flex: 2;
+      padding-left: 12px;
+      font-size: 13px;
+      color: #000;
+    }
+
+    .details div {
+      margin-bottom: 6px;
+    }
+
+    .footer {
+      background: #1877f2;
+      color: #fff;
+      text-align: left;
+      padding: 8px 12px;
+      font-weight: bold;
+      font-size: 13px;
+    }
+
+    /* Controls */
+    .controls {
+      margin: 20px auto;
+      text-align: center;
+    }
+
+    .controls input[type="file"] {
+      display: none;
+    }
+
+    .controls label,
+    .controls button {
+      background: #1877f2;
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-size: 14px;
+      cursor: pointer;
+      font-weight: bold;
+      border: none;
+      margin: 5px;
+      transition: 0.2s;
+    }
+
+    .controls label:hover,
+    .controls button:hover {
+      background: #0d5ac5;
+    }
+
+    @media print {
+      body { background: #fff; margin: 0; }
+      .navbar, .controls { display: none; }
+      .card { box-shadow: none; margin: 0 auto; }
+    }
+ </style>
+</head>
+
+<body>
+ <div class="navbar">Facebook Dashboard</div>
+
+ <div class="container">
+  <!-- Card -->
+  <div class="card" id="card">
+   <div class="header">Meta Platforms Inc.</div>
+   <div class="sub-header">MEMBERSHIP IDENTIFICATION CARD</div>
+   <div class="content">
+    <div class="photo-area">
+     <img id="photo" src="https://via.placeholder.com/100x120" alt="Photo">
+     <div class="signature" id="signature">Demo User</div>
+    </div>
+    <div class="details">
+     <div><strong>Name:</strong> <span id="name">Robert Dwinell</span></div>
+     <div><strong>Sex:</strong> <span id="sex">Male</span></div>
+     <div><strong>Nationality:</strong> <span id="nationality">USA</span></div>
+     <div><strong>City:</strong> <span id="city">Oklahoma</span></div>
+     <div><strong>Dob:</strong> <span id="dob">10 Oct, 1960</span></div>
+    </div>
+   </div>
+   <div class="footer" id="idnumber">ID 22615434848</div>
+  </div>
+     
+  <!-- Controls -->
+  <div class="controls">
+   <input type="file" id="fileUpload" accept="image/*">
+   <label for="fileUpload">Upload Photo</label>
+   <button id="loadJson">Load Data</button>
+   <button id="printBtn">Print</button>
+  </div>
+ </div>
+
+ <script>
+  // JSON demo data
+  const authData = {
+    "name": "Robert Dwinell",
+    "sex": "Male",
+    "nationality": "USA",
+    "city": "Oklahoma State",
+    "dob": "10 Oct, 1960",
+    "idnumber": "ID 87926319495",
+    "signature": "Robert Dwinell",
+    "photo": "https://via.placeholder.com/100x120"
+  };
+
+  // Upload handler
+  document.getElementById("fileUpload").addEventListener("change", function(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      document.getElementById("photo").src = e.target.result;
+    };
+    reader.readAsDataURL(file);
+  });
+
+  // Load JSON demo data
+  document.getElementById("loadJson").addEventListener("click", function() {
+    document.getElementById("name").textContent = authData.name;
+    document.getElementById("sex").textContent = authData.sex;
+    document.getElementById("nationality").textContent = authData.nationality;
+    document.getElementById("city").textContent = authData.city;
+    document.getElementById("dob").textContent = authData.dob;
+    document.getElementById("idnumber").textContent = authData.idnumber;
+    document.getElementById("signature").textContent = authData.signature;
+    document.getElementById("photo").src = authData.photo;
+    alert("Demo JSON data loaded!");
+  });
+
+  // Print
+  document.getElementById("printBtn").addEventListener("click", function() {
+    window.print();
+  });
+ </script>
+</body>
+
+</html>
